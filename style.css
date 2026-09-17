@@ -17,11 +17,12 @@
 
 ::-webkit-scrollbar{width:0%;}
 body{
-  margin: 0px;
+  margin: 0;
   background-color:var(--clr-1);
   font-family:"Poppins";
 }
-.background-img{
+
+.Hero_LandingPage{
   background-image: url(images/pxfuel\ \(3\).jpg);
   background-repeat: no-repeat;
   background-size: cover;
@@ -33,32 +34,40 @@ body{
   
   color: var(--clr-4);
   font-family: "Lexend",sans-serif;
-
+  
   background-color: var(--clr-2);
   background-blend-mode: multiply;
 }
 .container{
-  border: 2.5px solid var(--clr-3);
-  border-radius: 5px;
-   
-  margin-left: 7.5%;
-  margin-right: 7.5%;
-  padding: 5px 0px;
+  margin-left: 7.5dvw; margin-right: 7.5dvw;
+  min-width: fit-content;
+
+  padding: 1rem 10dvw;
   text-align: center;
   backdrop-filter: blur(15px);
+  box-shadow: 0px 15px 0px 2.5px rgba( 0, 0, 0, 0.0);
   
   transition: all 0.75s;
-  
   position: relative;
 }
-.container:hover{
+#main{
+  border: 2.5px solid var(--clr-3);
+  border-radius: 5px;
+}
+#main:hover{border: 2.5px solid rgba(0, 0, 0, 0);}
+#gallery{
   border: 2.5px solid var(--clr-2);
+  border-radius: 5px;
+}
+#gallery:hover{border: 2.5px solid rgba( 0, 0, 0, 0.0);}
+.Title:hover{
   background-color: rgba( 0, 0, 0, 0.5);
   backdrop-filter: blur(10px);  
   box-shadow: 0px 15px 0px 2.5px var(--clr-3);
   
   cursor: default;
 }
+
 .button-container{text-align: center;}
 .pill{
   font-family: "Lexend",sans-serif;         transition: all 0.5s;
@@ -196,13 +205,13 @@ body{
     margin: 0 auto 5vh;
   }
   
- .fa-envelope{ --fa-animation-duration: 0s; --fa-bounce-start-scale-x: 1; --fa-bounce-start-scale-y: 1; --fa-bounce-jump-scale-x: 1; --fa-bounce-jump-scale-y: 1; --fa-bounce-land-scale-x: 1; --fa-bounce-land-scale-y: 1; --fa-bounce-rebound: 0;}
- .fa-envelope:hover{ --fa-bounce-start-scale-x: 1; --fa-bounce-start-scale-y: 1; --fa-bounce-jump-scale-x: 1; --fa-bounce-jump-scale-y: 1; --fa-bounce-land-scale-x: 1; --fa-bounce-land-scale-y: 1; --fa-bounce-rebound: 0;--fa-animation-duration: 1s;}
+  .fa-envelope{ --fa-animation-duration: 0s; --fa-bounce-start-scale-x: 1; --fa-bounce-start-scale-y: 1; --fa-bounce-jump-scale-x: 1; --fa-bounce-jump-scale-y: 1; --fa-bounce-land-scale-x: 1; --fa-bounce-land-scale-y: 1; --fa-bounce-rebound: 0;}
+  .fa-envelope:hover{ --fa-bounce-start-scale-x: 1; --fa-bounce-start-scale-y: 1; --fa-bounce-jump-scale-x: 1; --fa-bounce-jump-scale-y: 1; --fa-bounce-land-scale-x: 1; --fa-bounce-land-scale-y: 1; --fa-bounce-rebound: 0;--fa-animation-duration: 1s;}
   
- .fa-instagram{ --fa-animation-duration: 0s;}
- .fa-instagram:hover{ --fa-animation-duration: 1s;}
+  .fa-instagram{ --fa-animation-duration: 0s;}
+  .fa-instagram:hover{ --fa-animation-duration: 1s;}
   
- .Hero_Movie{
+  .Hero_MovieReviews{
     position: relative;
     background-image: url(images/pxfuel\ \(5\).jpg);
     background-repeat: no-repeat;
@@ -214,27 +223,32 @@ body{
     font-family: "Lexend",sans-serif;
     background-color: var(--clr-2);
     background-blend-mode: normal;
- }
-
+  }
+.review-text{
+  color: var(--clr-4);
+  text-align: center;
+  padding: 5vh 0 0 0;
+}
+  
 .list{
   list-style: none;
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
 }
-
+  
 .reviews{
-  margin:auto;
-  max-width: 100%;
-      
+  margin: 0%; padding: 0%;
+    
   display: flex;
   flex-direction: column;
-  
- }
+    
+}
 .reviews>*{
   scroll-snap-align: start;
   scroll-behavior:smooth;
 }
+
 .odd-card{
   align-self: flex-start;
 }
@@ -245,17 +259,17 @@ body{
   background-size: cover;
   background-position: center;
   text-align: right;
-      
-  margin: 5vh 2.5vw;
-  padding: 2vh 2.5vw 2vh 7.5vw;
-  min-width: 50vw;
-  min-height: 50vh;
+  
+  margin: 5vh 2.5vw;  padding: 2vh 2.5vw 2vh 7.5vw;
+  width: min(100%, 100vw);  height: min(50%, 50vh);
+  aspect-ratio: 16/9;
   
   border-radius: 5px;
   outline: 2px solid var(--clr-3);
   position: relative;
 
-  transition: 0.75s; 
+  transition: 0.75s;
+  overflow:scroll;
 }
 .movie-card:hover,
 .movie-card:focus-within{
@@ -270,32 +284,24 @@ body{
   }
 }
 .card-text{
+  font-size: max(1.5dvw, 8pt);
   opacity: 0;
   position: absolute;
-  inset: 20vh auto 2.5vh;
-  max-width: fit-content;
-  overflow: scroll;
+  inset: auto 0 0 auto;
 
   border-radius: inherit;
   padding:0.5vh 5vw;
 }
 .list{
-  gap: 15vw;
+  gap: auto;
 }
 .movie{
-  margin:auto;
-  padding: 2vh 2.5vw;
+  margin:5vw;
+  padding: 2.5dvh;
   min-width: 2vw;
   border: 2.5px solid var(--clr-2);
   border-radius: 0.5rem;
+  font: max(10dvw, 1.5rem) "Poppins";
 
-  text-align: center;
-  align-content: center;
- 
-  color: var(--clr-4);
-  font-size: 5rem;
-}
-.review-text{
-  text-align: center;
-  padding: 5vh 0 0 0;
+  min-width: max-content; align-self:center;
 }
