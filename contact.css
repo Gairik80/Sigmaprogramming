@@ -1,0 +1,116 @@
+:root {
+  --clr-1: #000000;
+  --clr-2: #3CB371;
+  --clr-3: #ff0000;
+  --clr-4: #ffffff;
+}
+
+::-webkit-scrollbar{width:0%;}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--clr-1);
+    
+    padding: 5vh 5vw;
+    min-height: 100vh;
+    
+    font-family: "Space-Mono", sans-serif;
+    color: var(--clr-4);
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    
+  }
+
+  .profile-pic {
+    width: 120px;    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border: 4px solid var(--clr-3);
+    box-shadow: 0 0 20px var(--clr-3);
+  }
+
+  h1 {
+    font-family: "Montserrat",sans-serif;
+    font-size: 2.5rem;
+    margin-bottom: 8px;
+  }
+  
+  .socials {
+    display: flex;    flex-direction: column;
+    gap: 14px;
+    align-items: center; 
+  }
+
+  .social-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 360px;
+    padding: 14px 20px;
+    
+    background-color: var(--clr-1);
+    border: 2.5px solid var(--clr-2);    border-radius: 0.5rem;
+    
+    font-family: "Space-Mono",monospace; font-size: 1rem;
+    text-decoration: none;
+    color: var(--clr-4);
+    
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+  .social-link:hover {
+    background-color: var(--clr-2);
+    border-color: var(--clr-2);
+    transform: translateY(-2px);
+  }
+
+  .social-link svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+
+  footer {
+    margin-top: 50px;
+    color: var(--clr-4);
+    font-size: 0.85rem;
+  }
+.page-content{
+    background-color: rgba(255, 255, 255, 0.25);    background-blend-mode: multiply;
+    outline: 1px solid rgba(255, 255, 255, 0.5);    border-radius: 1rem;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.5); 
+    
+    margin: 0; padding: 5rem 20rem;
+    backdrop-filter: blur(15px);
+}
+.bg-video {
+  position: fixed;
+  top: 50%;  left: 50%;
+
+  min-width: 100%; min-height: 100%;
+  
+  transform: translate(-50%, -50%);
+  object-fit: cover; 
+  z-index: -2;
+  
+  filter: blur(2.5px);
+}
+.noise-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0; /* above video, can be above or below text depending on effect wanted */
+  opacity: 0.75; /* adjust strength */
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 4 -1.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  filter: invert()
+}

@@ -3,11 +3,13 @@
   50%{transform:translateY(-5px)}
   to{transform:translateY(5px)}
 }
+
 @property --gradient-angle {
   syntax: "<angle>";
   initial-value: 0deg;
   inherits: false;
 }
+
 :root {
   --clr-1: #000000;
   --clr-2: #3CB371;
@@ -16,11 +18,13 @@
 }
 
 ::-webkit-scrollbar{width:0%;}
+
 body{
   margin: 0;
   background-color:var(--clr-1);
   font-family:"Karla",sans-serif;
   font-size: 1.15rem;
+  scroll-behavior: smooth;
 }
 
 h1{
@@ -41,8 +45,9 @@ h2{
   background-attachment: fixed;
   background-position: center;
   
-  padding-top: 7em;
-  padding-bottom: 5em;
+  padding-top: 20vh;
+  height: 100dvh; width: 100dvw;
+  box-sizing: border-box;
   
   color: var(--clr-4);  
   background-color: var(--clr-2);
@@ -64,42 +69,94 @@ h2{
 .Title{
   border: 2.5px solid var(--clr-3);
   border-radius: 10px;
+  /* background: rgba(0, 0, 0, 0.25); */
 }
 .Title:hover{
   background-color: rgba( 0, 0, 0, 0.5);
-  backdrop-filter: blur(10px);  
+  backdrop-filter: blur(25px);  
   border: 2.5px solid var(--clr-1);
   box-shadow: 0px 15px 0px 2.5px var(--clr-3);
 }
 
 #gallery{
-  border: 2.5px solid var(--clr-2);
+  border: 2.5px solid var(--clr-3);
   border-radius: 5px;
+  backdrop-filter: blur(25px);
 }
 #gallery:hover{border: 2.5px solid rgba( 0, 0, 0, 0.0);}
 
-.button-container{text-align: center;}
+.navbar{
+  box-sizing: border-box;
+  width: 100dvw;
+  margin: 0; padding: 1rem; padding-inline:15%;
+  background-color: rgba( 0, 0, 0, 0.5); 
+  backdrop-filter: blur(25px); 
+  
+  position: fixed; 
+  z-index:10;
+}
+
+.button-container{
+  display: flex;
+  flex-direction: row;  justify-content:flex-end;
+  gap: 0;
+}
+/* .homepage{  padding-left: 0;}
+.contact{  padding-left: 0;} */
+
+.movies{text-align: center;}
+
 .pill{
-  font-family: "Montserrat"; font-size:  1.75rem; font-weight: 900;        transition: all 0.5s;
-  margin: 0 0 5vh 0;
-  padding: 0.5em 1em;
-  border: 2.5px solid var(--clr-3);
-  border-radius: 10px;
-
-  background-color: rgba( 0, 0, 0, 0.0);
-  backdrop-filter: blur(5px);
+  font-family: "Montserrat"; font-size:  1.75rem; font-weight: 900;
   color: var(--clr-4);
+  
   cursor: pointer;
-}
-.pill:hover{
-  border-radius: 10px;
-  color: var(--clr-4);                      transform: translateY(0px); 
-  background-color: var(--clr-3);           scale: 1.25;
+  transition: all 0.5s;
 }
 
-.wrapper{  display: flex;  flex-wrap: wrap;}
+#page{
+  background-color: rgba( 0, 0, 0, 0);
+  font-family: "Space Mono"; font-size: 1rem;
+  border-width: 0;
+}
+#page:hover{
+  color: var(--clr-3);
+}
+
+#movies{
+  background-color: rgba( 0, 0, 0, 0);
+  backdrop-filter: blur(25px);
+  
+  margin: 0 0 5vh 0;  padding: 0.5em 1em;
+  border: 2.5px solid var(--clr-3);  border-radius: 4px;
+}
+#movies:hover{
+  color: var(--clr-4);   background-color: var(--clr-3);
+  scale: 1.25;
+}
+
+.wrapper{ 
+  position: relative; 
+  
+  display: flex; flex-wrap: wrap; 
+  overflow: hidden;
+
+  margin: 5rem;
+  max-width: 100dvw; max-height: 100dvh;
+}
+.desc-txt{ 
+  background-color: rgba( 0, 0, 0, 0.50);  background-blend-mode: overlay;
+  box-shadow: 0 0 10px rgba( 0, 0, 0, 0.50);
+  backdrop-filter: blur(10px); 
+
+  border: 1px solid rgba( 0, 0, 0, 0.50); border-radius: 8px;
+
+  max-height: 50%;
+  margin-block: 10rem;
+  /* padding-block: 15rem; */
+}
+
 .card{
-  max-height: 100vh;
   background: var(--clr-4);
   color: var(--clr-1);
   border-radius: 5px;
@@ -108,6 +165,7 @@ h2{
   padding: 2vh 2.5vw;
   position: relative;
   
+  max-height: fit-content;
   text-align: center;
 }
 
@@ -212,69 +270,97 @@ h2{
   
   .Hero_MovieReviews{
     position: relative;
-    background-image: url(images/pxfuel\ \(5\).jpg);
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-attachment: fixed;
-    background-position: center;
-    padding: 40vh 5vw 10vh;
+    padding: 40vh 0 27.5vh;
+    height: 100dvh; width: 100dvw;
+    box-sizing: border-box;
+    background-color: rgba( 0, 0, 0, 0.5);
     color: var(--clr-4);
     font-family: "Karla",sans-serif;
-    background-color: var(--clr-2);
-    background-blend-mode: normal;
+    
+    overflow: hidden;
+    z-index: 1;
   }
-.review-text{
-  color: var(--clr-4);
-  text-align: center;
-  /* padding: 5vh 0 0 0; */
-}
+  .Hero_MovieReviews:hover{    background-color: rgba( 0, 0, 0, 0);  }
+
+  /* .Hero_MovieReviews::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 0;
+  } */
   
-.list{
-  list-style: none;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-}
+.bg-video {
+  position: fixed;
+  top: 50%;  left: 50%;
+  max-width: 100%; min-height: 100%;
+  width: auto;  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: cover; 
+  z-index: -2;
   
-.reviews{
-  margin: 0%; padding: 0%;
-    
-  display: flex;
-  flex-direction: column;
-    
-}
-.reviews>*{
-  scroll-snap-align: start;
-  scroll-behavior:smooth;
+  /* filter: grayscale(100%); */
 }
 
-.odd-card{
-  align-self: flex-start;
+.homepage-video{
+  position: absolute;
+  width: 100dvw; max-height: min-content;
 }
-.even-card{
-  align-self: flex-end;
-}
-.movie-card{
-  background-size: cover;
-  background-position: center;
-  text-align: right;
-  
-  margin: 5vh 2.5vw;  
-  width: min(100%, 100vw);  
-  aspect-ratio: 16/9;
-  
-  border-radius: 2.5px;
-  outline: 2px solid var(--clr-3);
-  position: relative;
 
-  transition: 0.75s;
-  overflow:scroll;
+.noise-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0; /* above video, can be above or below text depending on effect wanted */
+  opacity: 0.5; /* adjust strength */
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 4 -1.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  filter: invert();
 }
-.movie-card:hover,
-.movie-card:focus-within{
-  scale: 1.025;
+  .reviews{
+    padding: 0.5vw;
+    display: grid; 
+    grid-template-rows: repeat(5, 1fr);
+    gap: 0.5svw;
+  }
+  
+  .movie-card{
+    background-size: cover;
+    background-position: center;
+    text-align: right;
+    
+    height:min-content;
+    aspect-ratio: 21/9;
+    
+    outline: 1px solid var(--clr-2);
+    border-radius: 2.5px;
+    position: relative;
+    
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+
+    transition: 0.75s;
+  }
+  .card-text{
+    max-width: fit-content;
+    box-sizing: border-box;    padding: 2.5rem;
+    position: absolute;
+    bottom: 0;
+  
+    font-size: 1.25rem;
+    opacity: 0;
+    
+    border-radius: inherit;
+  }
+  
+  .movie-card:hover,
+  .movie-card:focus-within{
+  scale: 1.005; z-index: 1;
+  outline: 2.5px solid var(--clr-3);
   box-shadow: 0px 0px 5px 2.5px var(--clr-3);
-  
+
   .card-text{
     opacity: 1;
     transition: 0.75s;
@@ -282,16 +368,15 @@ h2{
     background-color: rgba( 0, 0, 0, 0.5);
   }
 }
-.card-text{
-  padding: 1em;
-  position: absolute;
-  bottom: 0;
 
-  font-size: max(1.25dvw, 8pt);
-  opacity: 0;
-  
-  border-radius: inherit;
+.review-text{
+  background-color: var(--clr-1);  color: var(--clr-4);
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  padding: 1rem;
 }
+
 .list{
   gap: auto;
 }
@@ -305,3 +390,26 @@ h2{
 
   min-width: max-content; align-self:center;
 }
+
+.sidebar-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1.00) 0%,
+    rgba(0, 0, 0, 0.50) 50%,
+    rgba(0, 0, 0, 0.00) 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+  z-index: -1;
+}
+
+.navbar:hover{ 
+  .sidebar-gradient {
+  opacity: 1;
+}}

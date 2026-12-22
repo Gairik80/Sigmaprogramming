@@ -4,10 +4,9 @@
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 
@@ -20,11 +19,28 @@
   </head>
 
   <body>
+    
+    <nav class="navbar">
+    <div class="sidebar-gradient"></div>
+    <div class="button-container">  
+      <a href="movie.html" target="_parent">
+        <button class="pill movies"  id="page" type="button">Movies</button>
+      </a>
+      
+      <hr style="margin: 5px 10px; height: 1rem;">
+      
+      <a href="contacts.html" target="_blank" style=" text-decoration: none;">
+        <button class="pill contact" id="page" type="button">Contact Us</button>
+      </a>
+
+    </div>  
+    </nav>
 
     <div class="Hero_LandingPage">
-      <div class="Title container" >
+      
+      <div id="Hero_Landingpage "class="Title container" >
         <h1>NEXUS . <i class="fa-solid fa-compact-disc fa-spin"></i>RG</h1>
-        <h2> This is an Experimental Website </h2>
+        <h2 class="typewriter"> This is an Experimental Website </h2>
       </div>
 
       <br><br>
@@ -35,18 +51,22 @@
 
       <br><br>
 
-      <div class="button-container">
-        <a href="movie.html" target="_blank">
-        <button class="pill" type="button">MOVIES</button>
+      <div class= "movies">
+        <a href="movie.html" target="_parent">
+        <button class="pill" id="movies" type="button">MOVIES</button>
        </a>
       </div>
       
       <hr style="width: 40vw;">   
-      <div style="max-width:fit-content; margin:auto; margin-block: 20vh; scale: 2.5;" ><h5 style="animation: 3s live ease-in-out alternate infinite; display:flex; gap: 1rem; align-items: center;"><i class="fa-solid fa-caret-right"></i> Scroll <i class="fa-solid fa-caret-left"></i></h5></div>
+      <!-- <div style="max-width:fit-content; margin:auto; margin-block: 20vh; scale: 2.5;" ><h5 style="animation: 3s live ease-in-out alternate infinite; display:flex; gap: 1rem; align-items: center;"><i class="fa-solid fa-caret-right"></i> Scroll <i class="fa-solid fa-caret-left"></i></h5></div> -->
     </div>
 
     <div class="wrapper">
-  
+
+      <video autoplay loop playsinline class="bg-video homepage-video">
+        <source src="images/Loops.mp4" type="video/mp4">
+      </video>
+      
       <div class="desc-txt">
         <h4>
           <p>Welcome to NEXUS.org, where the magic of media meets the precision of critique! Dive into the world of 
@@ -87,11 +107,11 @@
     
     </div>
 
-    <audio autoplay=false loop>
-      <source src="">
-    </audio>
+    <!-- <audio id="bg-music" autoplay loop>
+      <source src="/audio/Daft.mp3" type="audio/mp3">
+    </audio> -->
 
-    <div class="socials">
+    <!-- <div class="socials">
       <hr width="25%">
       
       <a class="mail" href="https://mail.google.com/mail/u/0/#inbox" target="_blank">
@@ -99,9 +119,10 @@
       
       <a class="instagram" href="https://www.instagram.com/el_autismo_retardo/" target="_blank">
         <i class="fa-brands fa-instagram fa-flip fa-2xl" style="color:#b83949;"></i></a>
-      <hr width="25%">   
+      <hr width="25%">    -->
     
     </div>
         
+  <script src="app.js"></script>  
   </body>
 </html>
